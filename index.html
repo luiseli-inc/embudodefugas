@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Por qué se fugan tus prospectos — Instituto Balder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#100F0C;
+    --ink-2:#16140E;
+    --panel:#1B1810;
+    --panel-2:#211D13;
+    --gold:#C8A96E;
+    --gold-soft:#E4D2A6;
+    --cream:#F3EEE1;
+    --muted:#A79E89;
+    --muted-2:#7E775F;
+    --teal:#69CFAB;
+    --teal-dim:rgba(105,207,171,.14);
+    --teal-line:rgba(105,207,171,.45);
+    --coral:#E8916F;
+    --line:rgba(200,169,110,.16);
+    --display:'Fraunces',Georgia,serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 500px at 80% -5%, rgba(200,169,110,.10), transparent 60%),
+      radial-gradient(700px 480px at -10% 30%, rgba(105,207,171,.05), transparent 55%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 24px}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- HEADER ---------- */
+  header{padding:64px 0 30px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:46px}
+  .brand .mark{
+    width:38px;height:38px;border:1px solid var(--gold);border-radius:8px;
+    display:grid;place-items:center;font-family:var(--display);font-weight:600;
+    color:var(--gold);font-size:20px;
+  }
+  .brand .name{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+  .brand .name b{font-weight:500;color:var(--cream)}
+  .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+  h1{
+    font-family:var(--display);font-weight:500;font-size:clamp(34px,5.6vw,60px);
+    line-height:1.05;letter-spacing:-.01em;margin-bottom:22px;
+  }
+  h1 em{font-style:italic;color:var(--gold-soft)}
+  .lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:62ch}
+
+  /* ---------- STAT STRIP ---------- */
+  .strip{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;margin:44px 0 0;
+  }
+  .strip .cell{background:var(--ink-2);padding:26px 22px}
+  .strip .num{font-family:var(--display);font-weight:500;font-size:clamp(30px,4vw,42px);color:var(--gold-soft);line-height:1}
+  .strip .lab{font-size:13.5px;color:var(--muted);margin-top:10px}
+  @media(max-width:680px){.strip{grid-template-columns:1fr}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:74px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .eyebrow::before{content:"";width:30px;height:1px;background:var(--gold)}
+  h2{font-family:var(--display);font-weight:500;font-size:clamp(26px,3.6vw,40px);line-height:1.12;letter-spacing:-.01em;margin-bottom:16px}
+  .section-sub{font-size:17px;color:var(--muted);max-width:64ch;margin-bottom:8px}
+
+  /* ---------- AUDIENCE BADGES ---------- */
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;
+    padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--gold-soft);letter-spacing:.02em;
+  }
+  .badge b{color:var(--cream);font-weight:600}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .scope{
+    margin-top:18px;padding:16px 20px;border-left:2px solid var(--gold);
+    background:var(--panel);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--muted);
+  }
+  .scope b{color:var(--cream);font-weight:500}
+
+  /* ---------- FUNNEL CARD ---------- */
+  .funnel-card{
+    margin-top:34px;background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:28px clamp(16px,3vw,34px) 22px;
+  }
+  .funnel-card svg{display:block;width:100%;height:auto}
+
+  /* ---------- REASONS GRID ---------- */
+  .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  @media(max-width:780px){.reasons{grid-template-columns:1fr}}
+  .reason{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+  .reason .idx{font-family:var(--display);font-size:15px;color:var(--coral);letter-spacing:.04em}
+  .reason h3{font-family:var(--display);font-weight:500;font-size:20px;margin:8px 0 10px;line-height:1.2}
+  .reason p{font-size:14.5px;color:var(--muted)}
+  .reason .stat{margin-top:14px;font-size:14px;color:var(--gold-soft);border-top:1px solid var(--line);padding-top:12px}
+  .reason .stat b{color:var(--cream);font-weight:600}
+
+  /* ---------- EXPECTATION COLUMNS ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  @media(max-width:680px){.cols{grid-template-columns:1fr}}
+  .col{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+  .col .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:4px 11px;border-radius:6px;font-weight:600}
+  .col h3{font-family:var(--display);font-weight:500;font-size:19px;margin:14px 0 12px}
+  .col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .col li{display:flex;gap:11px;font-size:14.5px;color:var(--muted);align-items:baseline}
+  .col li b{color:var(--cream);font-weight:600;font-variant-numeric:tabular-nums;min-width:62px;display:inline-block}
+  .col li .arc{color:var(--teal);font-size:13px}
+
+  /* ---------- CTA ---------- */
+  .cta{text-align:center;padding:84px 0}
+  .cta h2{max-width:20ch;margin:0 auto 14px}
+  .cta p{color:var(--muted);max-width:54ch;margin:0 auto 28px;font-size:17px}
+  .cta a{
+    display:inline-block;font-size:15px;letter-spacing:.02em;text-decoration:none;
+    color:var(--ink);background:var(--gold);padding:15px 30px;border-radius:10px;font-weight:600;
+    transition:transform .2s ease,background .2s ease;
+  }
+  .cta a:hover{background:var(--gold-soft);transform:translateY(-2px)}
+  .quote{font-family:var(--display);font-style:italic;font-size:clamp(20px,2.6vw,27px);line-height:1.4;color:var(--cream);max-width:24ch;margin:0 auto 42px}
+  .quote span{color:var(--gold-soft)}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:40px 0 64px;color:var(--muted-2);font-size:12.5px;line-height:1.7}
+  footer .src{max-width:80ch;margin-bottom:22px}
+  footer .src b{color:var(--muted);font-weight:500}
+  footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted)}
+  footer .foot a{color:var(--gold-soft);text-decoration:none}
+  .note{font-size:12.5px;color:var(--muted-2);margin-top:14px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="brand">
+      <div class="mark">B</div>
+      <div class="name">Instituto <b>Balder</b></div>
+    </div>
+    <div class="kicker reveal">El costo invisible de no tener sistema</div>
+    <h1 class="reveal">Por qué se fugan tus prospectos <em>— y exactamente cuándo</em></h1>
+    <p class="lede reveal">La mayoría de los negocios no pierde ventas por falta de demanda, sino por llegar tarde y sin un proceso. Estos dos embudos muestran, con datos de la industria, dónde y cuándo se escapa el dinero.</p>
+
+    <div class="strip reveal">
+      <div class="cell"><div class="num">93%</div><div class="lab">de las solicitudes no llega a ser cliente cuando no hay sistema comercial</div></div>
+      <div class="cell"><div class="num">42 h</div><div class="lab">tarda en promedio una empresa en responder a un nuevo prospecto</div></div>
+      <div class="cell"><div class="num">78%</div><div class="lab">de los compradores le compran al primero que responde</div></div>
+    </div>
+  </header>
+
+  <!-- ===== FUNNEL 1: MOTIVOS ===== -->
+  <section>
+    <div class="eyebrow reveal">Embudo 1 · El porqué</div>
+    <h2 class="reveal">De cada 100 interesados, solo 7 se vuelven clientes</h2>
+    <p class="section-sub reveal">No se van por una sola razón. Se van en tres fugas sucesivas del proceso de venta, y cada una tiene un dato que la respalda.</p>
+
+    <div class="badges reveal">
+      <span class="badge"><span class="dot"></span><b>B2B</b> · servicios y venta consultiva</span>
+      <span class="badge"><span class="dot"></span><b>B2C</b> · ticket medio-alto / compra considerada</span>
+    </div>
+    <div class="scope reveal">
+      <b>¿A qué negocio aplica?</b> Este embudo modela cualquier negocio donde existe una <b>conversación de venta</b>: el prospecto pide información, alguien le da seguimiento y hay un cierre. Aplica tanto a servicios B2B como a B2C de compra considerada (inmobiliaria, salud, educación, automotriz, asesorías). No describe e-commerce puramente transaccional de impulso, que se rige por otras métricas como el abandono de carrito.
+    </div>
+
+    <div class="funnel-card reveal">
+      <svg viewBox="0 0 680 372" role="img" aria-label="Embudo: de 100 solicitudes solo 7 se vuelven clientes. Se pierde 55% por respuesta lenta, 60% por falta de seguimiento y 61% por cierre sin método.">
+        <title>Embudo de pérdida de prospectos por los 3 motivos</title>
+
+        <g>
+          <rect x="155" y="40" width="350" height="58" rx="9" fill="rgba(105,207,171,.14)" stroke="rgba(105,207,171,.45)"/>
+          <text x="330" y="64" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">Solicitudes de información</text>
+          <text x="330" y="83" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#A79E89">100 interesados</text>
+        </g>
+        <g>
+          <rect x="232" y="108" width="196" height="58" rx="9" fill="rgba(105,207,171,.16)" stroke="rgba(105,207,171,.5)"/>
+          <text x="330" y="132" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">Reciben respuesta</text>
+          <text x="330" y="151" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#A79E89">45 quedan</text>
+        </g>
+        <g>
+          <rect x="270" y="176" width="120" height="58" rx="9" fill="rgba(105,207,171,.2)" stroke="rgba(105,207,171,.55)"/>
+          <text x="330" y="200" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">Con seguimiento</text>
+          <text x="330" y="219" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#A79E89">18 quedan</text>
+        </g>
+        <g>
+          <rect x="285" y="244" width="90" height="58" rx="9" fill="rgba(105,207,171,.28)" stroke="#69CFAB" stroke-width="1.4"/>
+          <text x="330" y="268" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">Clientes</text>
+          <text x="330" y="287" text-anchor="middle" font-family="'Fraunces',serif" font-size="16" font-weight="600" fill="#E4D2A6">7</text>
+        </g>
+
+        <line x1="505" y1="98" x2="518" y2="103" stroke="rgba(232,145,111,.5)" stroke-dasharray="3 3"/>
+        <circle cx="505" cy="98" r="2.4" fill="#E8916F"/>
+        <text x="522" y="100" font-family="'Hanken Grotesk',sans-serif" font-size="14" font-weight="600" fill="#E8916F">−55%</text>
+        <text x="522" y="117" font-family="'Hanken Grotesk',sans-serif" font-size="12.5" fill="#A79E89">respuesta lenta</text>
+
+        <line x1="428" y1="166" x2="518" y2="171" stroke="rgba(232,145,111,.5)" stroke-dasharray="3 3"/>
+        <circle cx="428" cy="166" r="2.4" fill="#E8916F"/>
+        <text x="522" y="168" font-family="'Hanken Grotesk',sans-serif" font-size="14" font-weight="600" fill="#E8916F">−60%</text>
+        <text x="522" y="185" font-family="'Hanken Grotesk',sans-serif" font-size="12.5" fill="#A79E89">seguimiento nulo</text>
+
+        <line x1="390" y1="234" x2="518" y2="239" stroke="rgba(232,145,111,.5)" stroke-dasharray="3 3"/>
+        <circle cx="390" cy="234" r="2.4" fill="#E8916F"/>
+        <text x="522" y="236" font-family="'Hanken Grotesk',sans-serif" font-size="14" font-weight="600" fill="#E8916F">−61%</text>
+        <text x="522" y="253" font-family="'Hanken Grotesk',sans-serif" font-size="12.5" fill="#A79E89">cierre sin método</text>
+
+        <text x="330" y="340" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#7E775F">De 100 solicitudes, solo 7 se vuelven clientes — el 93% se fuga en el camino</text>
+      </svg>
+    </div>
+
+    <div class="reasons">
+      <div class="reason reveal">
+        <div class="idx">Fuga 01</div>
+        <h3>Respuesta lenta o nula</h3>
+        <p>El interesado levanta la mano y nadie llega a tiempo. Se va con quien sí respondió.</p>
+        <div class="stat">Hasta el <b>71%</b> de los leads nunca recibe respuesta; el <b>78%</b> compra al primero que contesta.</div>
+      </div>
+      <div class="reason reveal">
+        <div class="idx">Fuga 02</div>
+        <h3>Sin seguimiento</h3>
+        <p>Hubo un primer contacto, pero nadie insistió. El prospecto se enfría y desaparece.</p>
+        <div class="stat">El <b>80%</b> de las ventas necesita entre 5 y 12 contactos, pero el <b>48%</b> de los vendedores nunca intenta un segundo contacto.</div>
+      </div>
+      <div class="reason reveal">
+        <div class="idx">Fuga 03</div>
+        <h3>Cierre sin método</h3>
+        <p>Hay una reunión con el prospecto, pero la conversación termina en “lo voy a pensar” y el cierre se improvisa.</p>
+        <div class="stat">Solo el <b>2%</b> cierra al primer contacto; un proceso estructurado convierte <b>78%</b> más.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FUNNEL 2: TIEMPO ===== -->
+  <section>
+    <div class="eyebrow reveal">Embudo 2 · El cuándo</div>
+    <h2 class="reveal">El interés no espera: cada minuto enfría al prospecto</h2>
+    <p class="section-sub reveal">La probabilidad de convertir a un prospecto cae en picada con el tiempo de respuesta. El reloj corre desde el segundo en que pide información.</p>
+
+    <div class="badges reveal">
+      <span class="badge"><span class="dot"></span><b>B2B & B2C</b> · la curva es universal</span>
+      <span class="badge"><span class="dot"></span>El <b>reloj</b> cambia según el canal y el perfil</span>
+    </div>
+    <div class="scope reveal">
+      <b>¿A qué negocio aplica?</b> El decaimiento del interés aplica a <b>todos</b> los negocios — la diferencia está en la ventana de tiempo. El comprador <b>B2B</b> tolera horas; el consumidor <b>B2C</b> espera minutos, y en chat en vivo, segundos. El índice del embudo (base = respuesta en 5 minutos) es ilustrativo; los multiplicadores de la derecha son cifras textuales de los estudios.
+    </div>
+
+    <div class="funnel-card reveal">
+      <svg viewBox="0 0 680 366" role="img" aria-label="Embudo de decaimiento del interés según el tiempo de respuesta: índice 100 a los 5 minutos, cae a casi cero después de 24 horas.">
+        <title>Embudo de decaimiento del interés según el tiempo de respuesta</title>
+
+        <g>
+          <rect x="155" y="38" width="350" height="48" rx="9" fill="rgba(105,207,171,.14)" stroke="rgba(105,207,171,.45)"/>
+          <text x="330" y="58" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">Respondes en ≤5 min</text>
+          <text x="330" y="76" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#A79E89">interés intacto</text>
+        </g>
+        <g>
+          <rect x="218" y="94" width="224" height="48" rx="9" fill="rgba(105,207,171,.16)" stroke="rgba(105,207,171,.5)"/>
+          <text x="330" y="114" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">≤10 minutos</text>
+          <text x="330" y="132" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#A79E89">se enfría rápido</text>
+        </g>
+        <g>
+          <rect x="267" y="150" width="126" height="48" rx="9" fill="rgba(232,145,111,.16)" stroke="rgba(232,145,111,.5)"/>
+          <text x="330" y="170" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">≤30 minutos</text>
+          <text x="330" y="188" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#A79E89">tibio</text>
+        </g>
+        <g>
+          <rect x="281" y="206" width="98" height="48" rx="9" fill="rgba(232,145,111,.22)" stroke="rgba(232,145,111,.55)"/>
+          <text x="330" y="226" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">≤1 hora</text>
+          <text x="330" y="244" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#A79E89">casi perdido</text>
+        </g>
+        <g>
+          <rect x="292" y="262" width="76" height="48" rx="9" fill="rgba(232,145,111,.3)" stroke="#E8916F" stroke-width="1.2"/>
+          <text x="330" y="282" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="15" font-weight="600" fill="#F3EEE1">+24 h</text>
+          <text x="330" y="300" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#A79E89">frío</text>
+        </g>
+
+        <line x1="505" y1="62" x2="518" y2="62" stroke="rgba(200,169,110,.4)" stroke-dasharray="3 3"/>
+        <circle cx="505" cy="62" r="2.4" fill="#C8A96E"/>
+        <text x="522" y="62" dominant-baseline="central" font-family="'Hanken Grotesk',sans-serif" font-size="13.5" font-weight="600" fill="#E4D2A6">21× vs 30 min</text>
+
+        <line x1="442" y1="118" x2="518" y2="118" stroke="rgba(200,169,110,.4)" stroke-dasharray="3 3"/>
+        <circle cx="442" cy="118" r="2.4" fill="#C8A96E"/>
+        <text x="522" y="118" dominant-baseline="central" font-family="'Hanken Grotesk',sans-serif" font-size="13.5" font-weight="600" fill="#E4D2A6">−8× conversión</text>
+
+        <line x1="393" y1="174" x2="518" y2="174" stroke="rgba(232,145,111,.45)" stroke-dasharray="3 3"/>
+        <circle cx="393" cy="174" r="2.4" fill="#E8916F"/>
+        <text x="522" y="174" dominant-baseline="central" font-family="'Hanken Grotesk',sans-serif" font-size="13.5" font-weight="600" fill="#E8916F">−80% calificar</text>
+
+        <line x1="379" y1="230" x2="518" y2="230" stroke="rgba(232,145,111,.45)" stroke-dasharray="3 3"/>
+        <circle cx="379" cy="230" r="2.4" fill="#E8916F"/>
+        <text x="522" y="230" dominant-baseline="central" font-family="'Hanken Grotesk',sans-serif" font-size="13.5" font-weight="600" fill="#E8916F">−10× contacto</text>
+
+        <line x1="368" y1="286" x2="518" y2="286" stroke="rgba(232,145,111,.45)" stroke-dasharray="3 3"/>
+        <circle cx="368" cy="286" r="2.4" fill="#E8916F"/>
+        <text x="522" y="286" dominant-baseline="central" font-family="'Hanken Grotesk',sans-serif" font-size="13.5" font-weight="600" fill="#E8916F">prom. real: 42 h</text>
+
+        <text x="330" y="338" text-anchor="middle" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#7E775F">Índice de conversión (base = respuesta en 5 min) · multiplicadores de estudios reales</text>
+      </svg>
+    </div>
+
+    <div class="cols">
+      <div class="col reveal">
+        <span class="tag">B2B</span>
+        <h3>El comprador tolera horas, no días</h3>
+        <ul>
+          <li><b>1 min</b> <span>responder da +391% de contacto vs. 2 min</span></li>
+          <li><b>1 hora</b> <span>60× más probable de calificar que a las 24 h <span class="arc">↑</span></span></li>
+          <li><b>23%</b> <span>de las empresas responde en menos de 5 min</span></li>
+          <li><b>42%</b> <span>tarda más de 24 horas en responder</span></li>
+        </ul>
+      </div>
+      <div class="col reveal">
+        <span class="tag">B2C</span>
+        <h3>El consumidor espera minutos, o segundos</h3>
+        <ul>
+          <li><b>60%</b> <span>define "inmediato" como 10 minutos o menos</span></li>
+          <li><b>42%</b> <span>espera respuesta en redes en menos de 1 hora</span></li>
+          <li><b>57%</b> <span>abandona el chat si espera más de 3 min</span></li>
+          <li><b>90%</b> <span>valora una respuesta inmediata como importante</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note reveal">El mensaje para ambos perfiles es idéntico: quien responde rápido y da seguimiento estructurado se queda con la venta que el resto deja enfriar.</p>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta">
+    <blockquote class="quote reveal">"El problema casi nunca es la falta de esfuerzo. Es la falta de <span>un proceso claro</span> que convierta ese esfuerzo en resultados."</blockquote>
+    <h2 class="reveal">¿En qué parte de tu embudo se está yendo el dinero?</h2>
+    <p class="reveal">Una auditoría comercial detecta exactamente cuál de estas fugas está frenando tus ventas — y qué corregir primero.</p>
+    <a class="reveal" href="https://luiseli-inc.github.io/landing-consultoria/">Aplicar a la auditoría comercial gratuita</a>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="src">
+      <b>Fuentes de los datos:</b> Lead Response Management Study (Dr. James Oldroyd, MIT / InsideSales) · Harvard Business Review, "The Short Life of Online Sales Leads" · Forrester Research · Bain &amp; Company · HubSpot · Sprout Social · Zendesk CX Trends. Los embudos usan índices ilustrativos construidos a partir de estos benchmarks; los porcentajes y multiplicadores citados provienen directamente de los estudios.
+    </div>
+    <div class="foot">
+      <div>© 2026 Instituto Balder · Luis Elí Gómez Gómez</div>
+      <div><a href="mailto:direccion@institutobalder.com">direccion@institutobalder.com</a></div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        const el=e.target;
+        const sibs=[...el.parentElement.querySelectorAll('.reveal')];
+        el.style.transitionDelay=(Math.min(sibs.indexOf(el),4)*0.07)+'s';
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    });
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
